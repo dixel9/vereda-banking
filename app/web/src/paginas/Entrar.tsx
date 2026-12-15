@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router';
 import { api, ErroApi } from '../api.ts';
 import { Captcha } from '../captcha.tsx';
 import { Botao, Campo, Erro, PaginaDeAcesso, useTitulo } from '../componentes.tsx';
+import { CODIGO_FONTE, DEMONSTRACAO } from '../modo.ts';
 import { entrarComBiometria, temPasskey } from '../passkeys.ts';
 import { useSessao } from '../sessao.tsx';
 
@@ -54,6 +55,20 @@ export function Entrar() {
 
   const doFormulario = erro?.acao === 'senha' ? erro : undefined;
   const noCampoSenha = doFormulario?.campos.senha ?? (doFormulario?.codigo === 'senha_incorreta' ? doFormulario.mensagem : undefined);
+
+  if (DEMONSTRACAO) {
+    return (
+      <PaginaDeAcesso titulo="Conheça a Vereda" texto="Um banco fictício, feito para estudo.">
+        <div className="formulario">
+          <h1>Demonstração</h1>
+          <p>Veja o extrato, faça uma transferência e abra o comprovante. Tudo é simulado no seu navegador.</p>
+          <Botao className="grande" ocupado={acao === 'demonstracao'} onClick={() => entrarNaDemonstracao('demonstracao')}>Entrar na demonstração</Botao>
+          {erro && <Erro>{erro.mensagem}</Erro>}
+          <p className="dica">O app completo entra com biometria ou senha e guarda os dados no SQL Server. <a href={CODIGO_FONTE}>Ver o código</a></p>
+        </div>
+      </PaginaDeAcesso>
+    );
+  }
 
   return (
     <PaginaDeAcesso titulo="Entre sem digitar senha" texto="Use a digital, o rosto ou o PIN do seu aparelho.">

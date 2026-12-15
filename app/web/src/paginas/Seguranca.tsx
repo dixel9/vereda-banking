@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { api, ErroApi, type Aparelho, type Seguranca as Dados, type SessaoAberta } from '../api.ts';
 import { Botao, Campo, Codigos, Erro, Falha, Janela, Topo, useTitulo } from '../componentes.tsx';
 import { diaEHora, hora, quando } from '../formato.ts';
+import { CODIGO_FONTE, DEMONSTRACAO } from '../modo.ts';
 import { ativarBiometria, temPasskey } from '../passkeys.ts';
 import { useDados, useSessao } from '../sessao.tsx';
 
@@ -102,6 +103,8 @@ export function Seguranca() {
                   : <p className="dica">Este navegador não tem suporte a biometria.</p>}
                 {erroEm('ativar')}
               </>
+            ) : DEMONSTRACAO ? (
+              <><p className="dica">No app completo, a pessoa ativa a biometria aqui, com a digital, o rosto ou o PIN do aparelho.</p><a href={CODIGO_FONTE} className="botao acao">Ver o código</a></>
             ) : (
               <><p className="dica">A conta de demonstração não tem biometria. Crie uma conta fictícia para testar.</p><Link to="/cadastro" className="botao acao">Criar conta</Link></>
             )}

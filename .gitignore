@@ -13,6 +13,7 @@
 !.env.example
 node_modules/
 dist/
+dist-demonstracao/
 *.bak
 *.mdf
 *.ldf

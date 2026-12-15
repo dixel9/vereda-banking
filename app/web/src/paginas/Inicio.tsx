@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import type { Conta, Extrato, Lancamento, Seguranca } from '../api.ts';
 import { Botao, Falha, Topo, useTitulo } from '../componentes.tsx';
 import { diaCurto, hoje, nomeDoMes, periodoDoMes, reais, reaisComSinal, somarDias, TIPOS } from '../formato.ts';
+import { CODIGO_FONTE, DEMONSTRACAO } from '../modo.ts';
 import { useDados, useSessao } from '../sessao.tsx';
 
 const CHAVE = 'vereda:ocultar-saldo';
@@ -98,6 +99,16 @@ function Categorias({ dados, mes, oculto }: { dados?: Extrato; mes: string; ocul
 }
 
 function Faixa({ demonstracao, codigos }: { demonstracao: boolean; codigos?: number }) {
+  if (DEMONSTRACAO) {
+    return (
+      <section className="faixa">
+        <div className="conteudo">
+          <div><h2>Você está na demonstração</h2><p>O app completo tem cadastro, biometria, API e SQL Server.</p></div>
+          <a href={CODIGO_FONTE} className="botao mata">Ver o código</a>
+        </div>
+      </section>
+    );
+  }
   if (!demonstracao && codigos === undefined) return null;
   const [titulo, texto, para, botao] = demonstracao
     ? ['Você está na conta de demonstração', 'Crie uma conta fictícia para testar a biometria.', '/cadastro', 'Criar conta']

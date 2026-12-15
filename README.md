@@ -1,5 +1,7 @@
 # Internet banking Vereda
 
+**[Abrir a demonstração](https://dixel9.github.io/vereda-banking/)**
+
 Internet banking de um banco **fictício**, a Vereda. A ideia é um único app web responsivo, feito em React e TypeScript, com uma API em Node e TypeScript e dados no SQL Server. O foco é a segurança de acesso (senha, passkey, sessão, recuperação) e a transferência entre contas.
 
 **Projeto de estudos. O banco não existe e não há dados reais.** Os e-mails usam o domínio reservado `example.com`, os CPFs são gerados com dígito errado de propósito e o dinheiro é inventado.
@@ -11,9 +13,9 @@ Internet banking de um banco **fictício**, a Vereda. A ideia é um único app w
 | Banco (SQL Server) | Pronto |
 | API (Node + TypeScript) | Pronta |
 | Telas em React | Prontas |
-| Publicação | Fora do plano. O projeto é de estudos e roda só no PC |
+| Demonstração na internet | Só as telas, com uma API simulada no navegador |
 
-Banco, API e telas existem. O app roda no próprio PC, com o SQL Server local. Não há endereço na internet.
+Banco, API e telas existem. O app completo roda no próprio PC, com o SQL Server local. Na internet fica só a [demonstração](docs/publicacao.md): as mesmas telas, sem servidor, sem banco e sem cadastro. Os dados somem ao recarregar a página.
 
 ## Visão geral
 
@@ -48,7 +50,7 @@ flowchart TB
 | [Como executar](docs/como_executar.md) | Criar o banco, subir a API, abrir o app, testes e lista dos arquivos |
 | [API e telas](docs/api_e_telas.md) | Todas as rotas e telas |
 | [Decisões e limites](docs/decisoes.md) | Regras de segurança e o que fica de fora |
-| [Publicação](docs/publicacao.md) | Referência da tentativa no Azure. O projeto roda só no PC |
+| [Publicação](docs/publicacao.md) | A demonstração no GitHub Pages e a referência da tentativa no Azure |
 
 ## Como começar
 

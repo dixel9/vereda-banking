@@ -1,6 +1,37 @@
 # Publicação
 
-O projeto roda só no PC, com o SQL Server local e sem nenhum custo. Esta página fica como referência.
+O app completo roda só no PC, com o SQL Server local e sem nenhum custo. Na internet fica só uma demonstração das telas.
+
+## Demonstração no GitHub Pages
+
+Endereço: https://dixel9.github.io/vereda-banking/
+
+O GitHub Pages só entrega arquivos prontos: não roda a API nem o SQL Server. Por isso, o build de demonstração troca a API por uma simulação em `app\web\src\simulada.ts`, que guarda tudo na memória da página.
+
+| Parte | Na demonstração |
+|---|---|
+| Início, extrato, transferência e comprovante | Funcionam com dados fictícios |
+| Entrada | Só pelo botão da demonstração |
+| Cadastro, senha, biometria, recuperação e captcha | Desligados, para ninguém digitar uma senha real |
+| Segurança | Mostra só a própria sessão e a atividade |
+
+**A simulação não prova a segurança do projeto.** Ela repete as regras de limite, saldo, prazo e pedido repetido, mas roda no navegador de quem visita. As garantias estão nas procedures e na API.
+
+O app de verdade não leva a simulação: ela só entra com `--mode demonstracao`. Para ver no PC:
+
+```powershell
+npm --prefix app\web run dev -- --mode demonstracao
+```
+
+Para publicar uma versão nova, depois do commit:
+
+```powershell
+pwsh -File app\web\publicar_demonstracao.ps1
+```
+
+## Tentativa no Azure
+
+Esta parte fica como referência.
 
 Em dezembro de 2026, os scripts criaram o banco no Azure SQL com sucesso. Depois do teste, tudo foi apagado de lá. O site não foi publicado: a conta de avaliação do Azure tem cota zero para o plano F1, e liberar exigiria mudar para pagamento conforme o uso.
 

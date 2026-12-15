@@ -39,6 +39,18 @@ export async function api<T = void>(metodo: Metodo, caminho: string, corpo?: obj
 }
 
 async function chamar<T>(metodo: Metodo, caminho: string, corpo?: object): Promise<T> {
+  // Escrito por extenso, e não com a constante de modo.ts, para o build normal não levar a API simulada
+  if (import.meta.env.MODE === 'demonstracao') {
+    const { responder } = await import('./simulada.ts');
+    try {
+      const dados = responder(metodo, caminho, corpo) as T;
+      window.dispatchEvent(new Event(SESSAO_USADA));
+      return dados;
+    } catch (erro) {
+      if (erro instanceof ErroApi && erro.codigo === 'sem_sessao') window.dispatchEvent(new Event(SESSAO_TERMINOU));
+      throw erro;
+    }
+  }
   let resposta: Response;
   try {
     resposta = await fetch(`/api${caminho}`, {

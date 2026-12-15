@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { BANCO_ACORDANDO } from './api.ts';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { Botao } from './componentes.tsx';
+import { CODIGO_FONTE, DEMONSTRACAO } from './modo.ts';
 import { AtivarBiometria } from './paginas/AtivarBiometria.tsx';
 import { Cadastro } from './paginas/Cadastro.tsx';
 import { Comprovante } from './paginas/Comprovante.tsx';
@@ -30,7 +31,11 @@ function Moldura() {
   useEffect(() => void window.scrollTo(0, 0), [pathname]);
   return (
     <>
+      {DEMONSTRACAO ? (
+        <p className="aviso">Demonstração<span className="longo"> sem servidor nem banco. Dados fictícios, que somem ao recarregar.</span><span className="curto"> com dados fictícios.</span> <a href={CODIGO_FONTE}>Ver o código</a></p>
+      ) : (
       <p className="aviso">Projeto de estudos. <span className="longo">Banco fictício, não use dados reais.</span><span className="curto">Não use dados reais.</span></p>
+      )}
       <Acordando />
       {falha && sessao === undefined ? (
         <main className="centro">
@@ -56,16 +61,16 @@ function Protegida() {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ProvedorDeSessao>
         <Routes>
           <Route element={<Moldura />}>
             <Route path="/entrar" element={<Entrar />} />
-            <Route path="/cadastro" element={<Cadastro />} />
-            <Route path="/recuperar" element={<Recuperar />} />
+            {!DEMONSTRACAO && <Route path="/cadastro" element={<Cadastro />} />}
+            {!DEMONSTRACAO && <Route path="/recuperar" element={<Recuperar />} />}
             <Route element={<Protegida />}>
               <Route path="/" element={<Inicio />} />
-              <Route path="/ativar" element={<AtivarBiometria />} />
+              {!DEMONSTRACAO && <Route path="/ativar" element={<AtivarBiometria />} />}
               <Route path="/extrato" element={<Extrato />} />
               <Route path="/transferir" element={<Transferir />} />
               <Route path="/comprovante/:id" element={<Comprovante />} />

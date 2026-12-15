@@ -41,7 +41,7 @@ export function diaCurto(dia: string): string {
   return `${Number(d)} ${MESES[Number(m) - 1]!.slice(0, 3)}`;
 }
 
-const diaDoInstante = (instante: string) => new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date(instante));
+export const diaDoInstante = (instante: string) => new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date(instante));
 
 /** "hoje" ou "em 12 dez" */
 export function quando(instante: string): string {
