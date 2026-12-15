@@ -9,7 +9,9 @@ $email = git -C $raiz config user.email
 $versao = git -C $raiz rev-parse --short HEAD
 if (git -C $raiz status --porcelain) { throw 'Há mudanças sem commit. A demonstração precisa corresponder a um commit.' }
 
-npm --prefix $PSScriptRoot run build:demonstracao
+# O npm.ps1 avalia $PSScriptRoot de novo, na pasta dele. Por isso a pasta vai numa variável própria
+$telas = $PSScriptRoot
+npm --prefix $telas run build:demonstracao
 $saida = Join-Path $PSScriptRoot 'dist-demonstracao'
 New-Item (Join-Path $saida '.nojekyll') -ItemType File -Force | Out-Null
 
