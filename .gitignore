@@ -1,0 +1,20 @@
+# Ignora tudo na raiz
+/*
+
+# Libera só o que deve ser commitado
+!/.gitignore
+!/README.md
+!/app/
+!/docs/
+
+# Nunca commitar, mesmo dentro das pastas liberadas
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.bak
+*.mdf
+*.ldf
+pacote/
+pacote.zip
